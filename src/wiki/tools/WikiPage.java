@@ -170,6 +170,13 @@ final public class WikiPage {
 	}
 
 	public String getContent(String fullpagename) {
+		int idx = fullpagename.indexOf(":");
+		if (idx != -1) {
+			String ns = fullpagename.substring(0, idx);
+			Integer ns_id = getNameSpaceNumber(ns);
+			if (ns_id != null && ns_id == 10) // isTemplate
+				return getTemplate(fullpagename.substring(idx + 1));			
+		}
 		return null;
 /*30-09-2024, the following code is useful for templates senseno/senseid, but for other templates like quote-text this code causes the exception: @mw.title.lua:272 attempt to call a nil value
 		String content = null;
